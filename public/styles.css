@@ -21,3 +21,5 @@ th,td{padding:10px;text-align:left;border-bottom:1px solid #E2E8F0;font-size:14p
 section{background:#fff;border-radius:12px;padding:16px;margin:14px 0}section h3{margin-top:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:800px){.sidebar{width:200px}.grid2,.grid3{grid-template-columns:1fr}}
+.otp-test{background:#FEF3C7;border:1px solid #F59E0B;padding:10px;border-radius:8px;margin:10px 0;display:flex;flex-direction:column;gap:4px}
+.otp-test b{font-size:28px;letter-spacing:6px;color:#92400E}

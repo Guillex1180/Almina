@@ -43,7 +43,12 @@ $('#login-form').onsubmit = async e => {
   const err = $('#login-error'); err.hidden = true;
   try {
     const d = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password: $('#password').value }) });
-    if (d.otp_required) { $('#login-form').hidden = true; $('#otp-form').hidden = false; $('#otp').focus(); }
+    if (d.otp_required) {
+      $('#login-form').hidden = true; $('#otp-form').hidden = false;
+      if (d.test_code) { $('#otp-test-value').textContent = d.test_code; $('#otp-test-code').hidden = false; $('#otp').value = d.test_code; }
+      else { $('#otp-test-code').hidden = true; }
+      $('#otp').focus();
+    }
   } catch (ex) { err.textContent = ex.message; err.hidden = false; }
 };
 $('#otp-form').onsubmit = async e => {

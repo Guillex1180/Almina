@@ -58,7 +58,10 @@ app.post('/api/auth/login', async (req, res) => {
   // Sin SMTP configurado, el código se escribe en los logs del servidor (privados en Railway).
   console.log(`[OTP] Código de verificación para ${email} (válido 5 min): ${code}`);
   await audit(email, ip(req), 'login_otp_emitido', 'Se emitió reto OTP');
-  res.json({ otp_required: true, delivery: 'log', message: 'Te enviamos un código OTP. Si no tienes SMTP configurado, revisa los logs del servidor en Railway.' });
+  // Modo pruebas: si SHOW_OTP_ON_SCREEN=true, el código se muestra en pantalla
+  // (como en la versión de pruebas). Quítalo poniendo SHOW_OTP_ON_SCREEN=false.
+  const showOtp = process.env.SHOW_OTP_ON_SCREEN === 'true';
+  res.json({ otp_required: true, delivery: showOtp ? 'screen' : 'log', test_code: showOtp ? code : undefined, message: showOtp ? 'Código de pruebas mostrado en pantalla.' : 'Te enviamos un código OTP. Si no tienes SMTP configurado, revisa los logs del servidor en Railway.' });
 });
 
 app.post('/api/auth/verify', async (req, res) => {
