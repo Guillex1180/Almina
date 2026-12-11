@@ -25,3 +25,7 @@ section{background:#fff;border-radius:12px;padding:16px;margin:14px 0}section h3
 .otp-test b{font-size:28px;letter-spacing:6px;color:#92400E}
 .qr-box{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px;text-align:center;max-width:320px;margin:0 auto}
 .qr-box img{display:block;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.logo-mark{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:#0F172A;color:#fff;font-size:28px;font-weight:800}
+.logo-text{font-size:22px;color:#0F172A;letter-spacing:.2px}
+.logo-text b{color:#10B981}
