@@ -25,6 +25,7 @@ function resetIdle() {
 
 function showApp() {
   $('#login-view').hidden = true; $('#app').hidden = false;
+  $('#otp-form').hidden = true; $('#login-form').hidden = false;
   $('#who').textContent = email;
   resetIdle(); showView('dashboard');
 }
