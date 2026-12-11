@@ -23,3 +23,5 @@ section{background:#fff;border-radius:12px;padding:16px;margin:14px 0}section h3
 @media(max-width:800px){.sidebar{width:200px}.grid2,.grid3{grid-template-columns:1fr}}
 .otp-test{background:#FEF3C7;border:1px solid #F59E0B;padding:10px;border-radius:8px;margin:10px 0;display:flex;flex-direction:column;gap:4px}
 .otp-test b{font-size:28px;letter-spacing:6px;color:#92400E}
+.qr-box{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px;text-align:center;max-width:320px;margin:0 auto}
+.qr-box img{display:block;margin:0 auto}

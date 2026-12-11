@@ -120,9 +120,11 @@ const VIEWS = {
       <input name="visitor_name" placeholder="Nombre del visitante" required>
       <select name="type"><option>Visita</option><option>Paquetería</option><option>Servicio</option></select>
       <input name="unit_id" placeholder="ID de unidad" type="number" required><button>Generar pase</button></form></section>
+    ${lastPass ? `<section><h3>Pase creado — QR para escanear</h3>${qrHtml(lastPass.code, lastPass.visitor_name)}</section>` : ''}
+    <div id="qr-box"></div>
     <section><h3>Pases</h3><table><tr><th>Código</th><th>Visitante</th><th>Tipo</th><th>Unidad</th><th>Estatus</th><th></th></tr>
     ${d.passes.map(p => `<tr><td>${esc(p.code)}</td><td>${esc(p.visitor_name)}</td><td>${esc(p.type)}</td><td>${esc(p.tower)} ${esc(p.unit)}</td><td>${badge(p.status, p.status === 'Activo' ? 'green' : 'gray')}</td>
-      <td>${p.status === 'Activo' ? `<button class="small" onclick="accessEvent(${p.id},'Dentro')">Dentro</button><button class="small" onclick="accessEvent(${p.id},'Salió')">Salió</button>` : ''}</td></tr>`).join('')}</table></section>
+      <td><button class="small" onclick="showPassQR('${esc(p.code)}','${esc(p.visitor_name)}')">Ver QR</button>${p.status === 'Activo' ? ` <button class="small" onclick="accessEvent(${p.id},'Dentro')">Dentro</button><button class="small" onclick="accessEvent(${p.id},'Salió')">Salió</button>` : ''}</td></tr>`).join('')}</table></section>
     <div class="grid2"><section><h3>Bitácora de hoy</h3><table><tr><th>Visitante</th><th>Evento</th><th>Hora</th></tr>
     ${d.log.map(l => `<tr><td>${esc(l.visitor_name)}</td><td>${badge(l.event_type, l.event_type === 'Dentro' ? 'green' : 'gray')}</td><td>${new Date(l.created_at).toLocaleTimeString('es-MX')}</td></tr>`).join('')}</table></section>
     <section><h3>Paquetería</h3><table><tr><th>Guía</th><th>Unidad</th><th>Estatus</th><th></th></tr>
@@ -213,6 +215,20 @@ async function closePoll(id) { await api(`/api/polls/${id}/close`, { method: 'PO
 async function readNotif(id) { await api(`/api/notifications/${id}/read`, { method: 'POST' }); showView('notifications'); }
 
 
+// ---------- Pases QR ----------
+let lastPass = null;
+const qrUrl = code => 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(code);
+function qrHtml(code, visitor) {
+  const wa = 'https://wa.me/?text=' + encodeURIComponent(`Pase de visita — Conjunto Residencial Almina\nVisitante: ${visitor || ''}\nCódigo: ${code}`);
+  return `<div class="qr-box"><img src="${qrUrl(code)}" alt="Código QR del pase ${esc(code)}" width="220" height="220"><p><b>${esc(code)}</b>${visitor ? ' · ' + esc(visitor) : ''}</p><p><a href="${qrUrl(code)}" target="_blank" rel="noopener"><button type="button" class="small">Descargar QR</button></a> <a href="${wa}" target="_blank" rel="noopener"><button type="button" class="small">Compartir por WhatsApp</button></a></p><p class="muted small">En caseta se valida con este código.</p></div>`;
+}
+function showPassQR(code, visitor) {
+  const box = $('#qr-box');
+  if (!box) return;
+  box.innerHTML = `<section><h3>Pase — QR para escanear</h3>${qrHtml(code, visitor)}</section>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 // Delegated form handling (los formularios se renderizan con innerHTML).
 document.addEventListener('submit', async e => {
   const f = e.target; if (!f.id) return;
@@ -220,7 +236,7 @@ document.addEventListener('submit', async e => {
   try {
     if (f.id === 'uform') { e.preventDefault(); data.indiviso = parseFloat(data.indiviso) || 0; await api('/api/units', { method: 'POST', body: JSON.stringify(data) }); showView('units'); }
     else if (f.id === 'cform') { e.preventDefault(); data.unit_id = +data.unit_id; data.amount = +data.amount; await api('/api/charges', { method: 'POST', body: JSON.stringify(data) }); showView('finances'); }
-    else if (f.id === 'pform') { e.preventDefault(); data.unit_id = +data.unit_id; const r = await api('/api/passes', { method: 'POST', body: JSON.stringify(data) }); alert('Pase creado: ' + r.code); showView('access'); }
+    else if (f.id === 'pform') { e.preventDefault(); data.unit_id = +data.unit_id; const r = await api('/api/passes', { method: 'POST', body: JSON.stringify(data) }); lastPass = { code: r.code, visitor_name: data.visitor_name }; showView('access'); }
     else if (f.id === 'rform') { e.preventDefault(); data.unit_id = +data.unit_id; await api('/api/reservations', { method: 'POST', body: JSON.stringify(data) }); showView('reservations'); }
     else if (f.id === 'iform') { e.preventDefault(); if (data.unit_id) data.unit_id = +data.unit_id; await api('/api/incidents', { method: 'POST', body: JSON.stringify(data) }); showView('incidents'); }
     else if (f.id === 'coform') { e.preventDefault(); data.unit_id = +data.unit_id; await api('/api/conduct', { method: 'POST', body: JSON.stringify(data) }); showView('conduct'); }
