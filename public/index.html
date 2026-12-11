@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Administrativo — Conjunto Residencial Almina</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="login-view" class="login-wrap">
+  <div class="login-card">
+    <div class="brand">🏢 Conjunto Residencial Almina</div>
+    <h1>Panel Administrativo</h1>
+    <p class="muted">Acceso para administradores autorizados</p>
+    <div id="login-error" class="error" hidden></div>
+    <form id="login-form">
+      <label>Correo electrónico<input type="email" id="email" required placeholder="admin@almina.com" autocomplete="username"></label>
+      <label>Contraseña<input type="password" id="password" required placeholder="••••••••••" autocomplete="current-password"></label>
+      <button type="submit">Continuar</button>
+    </form>
+    <form id="otp-form" hidden>
+      <label>Código OTP (6 dígitos)<input type="text" id="otp" inputmode="numeric" maxlength="6" required placeholder="000000"></label>
+      <p class="muted small">El código se envía por correo si SMTP está configurado; si no, revisa los logs del servidor en Railway.</p>
+      <button type="submit">Verificar y entrar</button>
+      <button type="button" class="ghost" id="back-login">Volver</button>
+    </form>
+    <p class="muted small">Sesión de 30 minutos · Cierre por inactividad de 15 minutos · Bloqueo temporal tras 5 intentos fallidos.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand">🏢 Almina</div>
+    <div class="who" id="who">—</div>
+    <nav id="nav">
+      <button data-view="dashboard" class="active">📊 Dashboard</button>
+      <button data-view="units">🏠 Padrón</button>
+      <button data-view="finances">💰 Finanzas / SPEI</button>
+      <button data-view="access">🚪 Accesos y caseta</button>
+      <button data-view="reservations">📅 Calendario maestro</button>
+      <button data-view="incidents">⚠️ Incidencias</button>
+      <button data-view="conduct">📁 Vecino problemático</button>
+      <button data-view="comms">📰 Noticias y encuestas</button>
+      <button data-view="notifications">🔔 Notificaciones</button>
+      <button data-view="security">🔒 Seguridad y auditoría</button>
+    </nav>
+    <button id="logout" class="ghost">Cerrar sesión</button>
+  </aside>
+  <main>
+    <header><h2 id="view-title">Dashboard</h2><span id="idle" class="muted small"></span></header>
+    <div id="view"></div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
